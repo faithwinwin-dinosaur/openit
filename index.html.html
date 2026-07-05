@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday, My Love</title>
+<!-- Google Fonts for Aesthetic Typography -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+<style>
+    :root {
+        --bg-dark: #0a192f;
+        --blue-primary: #1e3a8a;
+        --blue-light: #60a5fa;
+        --blue-aesthetic: #93c5fd;
+        --cream: #f8fafc;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, var(--bg-dark) 0%, #172554 100%);
+        color: var(--cream);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .screen {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100vh;
+        position: absolute;
+        top: 0;
+        left: 0;
+        padding: 20px;
+        text-align: center;
+        overflow-y: auto;
+    }
+
+    .active {
+        display: flex;
+        animation: fadeIn 1s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- SCREEN 1: DO YOU LOVE ME --- */
+    h1.title {
+        font-family: 'Dancing Script', cursive;
+        font-size: 3.5rem;
+        color: var(--blue-light);
+        margin-bottom: 40px;
+        text-shadow: 0 0 15px rgba(96, 165, 250, 0.5);
+    }
+
+    .btn-container {
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        justify-content: center;
+        min-height: 150px;
+        width: 100%;
+    }
+
+    .btn {
+        padding: 12px 35px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    #yesBtn {
+        background: linear-gradient(45deg, #3b82f6, #1d4ed8);
+        color: white;
+        z-index: 10;
+    }
+
+    #noBtn {
+        background: #334155;
+        color: #94a3b8;
+        position: relative;
+    }
+
+    /* --- SCREEN 2: BOUQUET --- */
+    .bouquet-container {
+        position: relative;
+        width: 300px;
+        height: 350px;
+        margin-bottom: 30px;
+    }
+
+    /* SVG bouquet */
+    .lily-svg {
+        width: 100%;
+        height: 100%;
+        filter: drop-shadow(0 0 10px rgba(96,165,250,0.6));
+        animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    .next-btn {
+        background: transparent;
+        border: 2px solid var(--blue-light);
+        color: var(--blue-light);
+        padding: 10px 25px;
+        border-radius: 20px;
+        cursor: pointer;
+        margin-top: 20px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .next-btn:hover {
+        background: var(--blue-light);
+        color: var(--bg-dark);
+        box-shadow: 0 0 15px var(--blue-light);
+    }
+
+    /* --- SCREEN 3: ENVELOPE --- */
+    .env-title {
+        font-family: 'Dancing Script', cursive;
+        font-size: 3rem;
+        color: var(--blue-aesthetic);
+        margin-bottom: 30px;
+    }
+
+    .envelope-wrapper {
+        position: relative;
+        width: 350px;
+        height: 250px;
+        background-color: #1e293b;
+        border-radius: 0 0 10px 10px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        margin-bottom: 50px;
+        transition: transform 1.5s ease-in-out, opacity 1.5s ease-in-out;
+    }
+
+    /* Envelope Flap */
+    .envelope-wrapper::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        border-left: 175px solid transparent;
+        border-right: 175px solid transparent;
+        border-top: 130px solid #2e4057;
+        transform-origin: top;
+        transition: transform 0.5s ease 0.5s;
+        z-index: 4;
+    }
+
+    /* Opened state for flap */
+    .envelope-wrapper.open::before {
+        transform: rotateX(180deg);
+        z-index: 1;
+    }
+
+    /* The actual Letter inside */
+    .letter {
+        position: absolute;
+        bottom: 5px;
+        left: 25px;
+        width: 300px;
+        height: 220px;
+        background: #f1f5f9;
+        color: #1e293b;
+        padding: 20px;
+        border-radius: 5px;
+        transition: all 0.8s ease-in-out;
+        z-index: 2;
+        overflow-y: auto;
+        text-align: left;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        font-size: 0.9rem;
+        line-height: 1.5;
+    }
+
+    .letter h3 {
+        font-family: 'Dancing Script', cursive;
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        color: #1d4ed8;
+    }
+
+    /* Pulled up / Opened Letter state */
+    .envelope-wrapper.open .letter {
+        height: 380px;
+        transform: translateY(-200px);
+        z-index: 5;
+    }
+
+    /* Fly Away Animation */
+    .envelope-wrapper.fly-away {
+        transform: translateY(-100vh) rotate(15deg) scale(0.5);
+        opacity: 0;
+    }
+
+    /* --- SCREEN 4: REASONS WHY I LOVE YOU --- */
+    .reasons-title {
+        font-family: 'Dancing Script', cursive;
+        font-size: 3rem;
+        color: var(--blue-aesthetic);
+        margin-bottom: 30px;
+    }
+
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+        max-width: 800px;
+        width: 100%;
+        padding: 20px;
+    }
+
+    /* Flip card styles */
+    .flip-card {
+        background-color: transparent;
+        width: 100%;
+        height: 200px;
+        perspective: 1000px;
+        cursor: pointer;
+    }
+
+    .flip-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        transition: transform 0.8s;
+        transform-style: preserve-3d;
+    }
+
+    .flip-card-inner.flipped {
+        transform: rotateY(180deg);
+    }
+
+    .flip-card-front, .flip-card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        font-family: 'Dancing Script', cursive;
+        font-size: 1rem;
+        background-color: #1e3a8a;
+        color: white;
+        cursor: pointer;
+    }
+
+    .flip-card-back {
+        transform: rotateY(180deg);
+        background-color: #60a5fa;
+        color: #0f172a;
+        font-weight: bold;
+    }
+
+    /* --- Cake styling --- */
+    .cake-container {
+        margin: 30px 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .cake-image {
+        width: 150px;
+        height: auto;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+</style>
+</head>
+<body>
+
+<!-- Sparkles -->
+<div class="sparkles" id="sparklesBox"></div>
+
+<!-- Screen 1: DO YOU LOVE ME -->
+<div class="screen active" id="screen1">
+    <h1 class="title">Do you love me?</h1>
+    <div class="btn-container">
+        <button class="btn" id="yesBtn">Yes 💙</button>
+        <button class="btn" id="noBtn">No</button>
+    </div>
+</div>
+
+<!-- Screen 2: BOUQUET -->
+<div class="screen" id="screen2">
+    <h1 class="title">A bouquet of Blue Lilies for you...</h1>
+    <div class="bouquet-container">
+        <!-- SVG bouquet -->
+        <svg class="lily-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <path d="M100,200 Q90,140 70,90" stroke="#1e3a8a" stroke-width="3" fill="none"/>
+            <path d="M100,200 Q100,130 100,80" stroke="#1e3a8a" stroke-width="3" fill="none"/>
+            <path d="M100,200 Q110,140 130,90" stroke="#1e3a8a" stroke-width="3" fill="none"/>
+            <path d="M85,150 Q100,145 115,150 Q100,165 85,150" fill="#60a5fa"/>
+            <circle cx="70" cy="80" r="25" fill="#3b82f6" opacity="0.9"/>
+            <circle cx="70" cy="80" r="10" fill="#93c5fd"/>
+            <circle cx="100" cy="70" r="28" fill="#2563eb" opacity="0.9"/>
+            <circle cx="100" cy="70" r="12" fill="#bfdbfe"/>
+            <circle cx="130" cy="80" r="25" fill="#1d4ed8" opacity="0.9"/>
+            <circle cx="130" cy="80" r="10" fill="#93c5fd"/>
+        </svg>
+    </div>
+    <button class="next-btn" onclick="goToScreen(3)">Open My Gift</button>
+</div>
+
+<!-- Screen 3: Envelope & Heartfelt Message -->
+<div class="screen" id="screen3">
+    <h2 class="env-title">Happy Birthday! ✨</h2>
+    <div class="envelope-wrapper" id="envelope">
+        <div class="letter">
+            <h3>To Someone Special,</h3>
+            <p>
+                Love stories usually start in the most random ways. Looking back kung paano tayo nagsimula, napapangiti pa rin ako kasi it all began with me trying to be brave. Yung pag-make ko ng first move sa iyo, asking nervously kung may jersey ka na pwede kong hiramin para sa hip-hop dance natin, parang ang laking risk noong oras na yon, mostly kasi baka isipin mong weird ako. Sinuwerte lang talaga na may jersey ka. Who would have thought na ang simpleng tanong tungkol sa sportswear ay magdadala sa atin dito. That single question quickly turned into nonstop, late-night chats, at bago pa natin namalayan, yung mahahabang usapan na yon turned into real feelings. I definitely think may plot twist si Lord na kasama roon para i-time nang perpekto.
+            </p>
+            <p>
+                Habang tumatagal, nakikita ko yung totoong pagmamahal sa kung paano mo ako alagaan sa mga little details ng everyday life. Sure, masaya ang big gestures, pero yung mga quiet moments talaga ang may ambag, tulad ng pag-effort mong bilhan ako ng favorite food ko pagkatapos ng nakakapagod na araw sa school. At siyempre, perfectly balanced ang kaswitan natin sa mga sabog nating inside jokes, random late-night rambling, at mga kalokohan na nagpapatawa sa akin nang sobra hanggang sa sumakit ang tiyan ko, at mapatanong na lang ako sa sanity nating dalawa. Finding the one person who matches my level of weirdness is a true blessing.
+            </p>
+            <p>
+                Pero bukod sa walang katapusang tawa, the best part of our relationship is how incredibly safe you make me feel. Sa mundong puno ng stress at overthinking, having someone who acts as my personal anchor is everything. Tuwing nag-i-spiral ako sa self-doubt, ang constant reassurance mo lagi ang nagpapakalma sa magulo kong isip. It is such a comforting feeling to be treated with so much respect, knowing na top priority ako sa buhay mo, kahit na minsan kailangan kong makipag-kompetensya sa mga hobbies mo.
+            </p>
+            <p>
+                Honestly, ang relasyon natin is a rare gift, built on a foundation of deep friendship at yung laging pagpapanalo sa isa t isa. Having a partner who acts as my constant support system, my ultimate safe space, and my absolute best friend makes navigating life so much easier. You truly live out the whole do everything in love mindset sa kung paano mo ako alagaan, protektahan, and how you keep your faith at the center of who you are.
+            </p>
+            <p>
+                Celebrating another year of life for the person who consistently proves to be the best man in my life brings a sense of deep gratitude. Yung magkasama tayo sa good and bad days, praying for your dreams, and our future.^^
+            </p>
+            <p>Happy birthday. I love you babykoo</p>
+            <p>Sincerely<br>-peyttt</p>
+        </div>
+    </div>
+    <button class="next-btn" id="envActionBtn" onclick="handleEnvelope()">Open Letter</button>
+</div>
+
+<!-- Screen 4: Reasons Why I Love You -->
+<div class="screen" id="screen4">
+    <h1 class="reasons-title">Reasons Why I Love You</h1>
+    <div class="cards-grid">
+        <!-- Existing flip cards -->
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">Click to see why I love you</div>
+                <div class="flip-card-back">You notice and remember the smallest details about me without me even having to say them out loud.</div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">Click to see why I love you</div>
+                <div class="flip-card-back">You always know exactly when I am having a bad day and surprise me by buying my favorite food to make me feel better.</div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">Click to see why I love you</div>
+                <div class="flip-card-back">You make me feel incredibly safe and secure because you always give me the assurance I need before I even have to ask for it.</div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">Click to see why I love you</div>
+                <div class="flip-card-back">You treat me with so much respect and consistently prove that you are the best man in my life.</div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">Click to see why I love you</div>
+                <div class="flip-card-back">You have a beautiful way of making me feel like I am the most important person in the world to you.</div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">Click to see why I love you</div>
+                <div class="flip-card-back">you're so pogiii.</div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">Click to see why I love you</div>
+                <div class="flip-card-back">You are my ultimate safe space and the constant comfort I look forward to at the end of a long day.</div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">Click to see why I love you</div>
+                <div class="flip-card-back">You genuinely support me in everything I do and make me want to be the best version of myself.</div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">Click to see why I love you</div>
+                <div class="flip-card-back">You make even the most ordinary days feel incredibly special just by being a part of them.</div>
+            </div>
+        </div>
+        <!-- New flip cards added here -->
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">Click to see why I love you</div>
+                <div class="flip-card-back">Yung mga random na bagay na nababanggit ko lang nang pabigla-bigla, tinatandaan mo talaga.</div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">Click to see why I love you</div>
+                <div class="flip-card-back">Ikaw yung nagsisilbing kapayapaan at pahinga ko tuwing magulo ang mundo.</div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">Click to see why I love you</div>
+                <div class="flip-card-back">Tinutulungan mo akong maging mas mabuting tao araw-araw nang walang paghuhusga.</div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">Click to see why I love you</div>
+                <div class="flip-card-back">Super na feel ko na ikaw yung safe place ko.</div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">Click to see why I love you</div>
+                <div class="flip-card-back">Yung sa isang tingin at sulyap mo pa lang sa akin, alam ko na agad ang ibig mong sabihin.</div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">Click to see why I love you</div>
+                <div class="flip-card-back">Kahit sa pinakamaliliit at simpleng bagay, palagi mong pinararamdam sa akin na hinding-hindi ako mag-iisa.</div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">Click to see why I love you</div>
+                <div class="flip-card-back">You're so pogi as in and very respectful, Man of God, Greenflag.</div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">Click to see why I love you</div>
+                <div class="flip-card-back">Hindi mo lang ako pinakikinggan gamit ang tainga mo, kundi gamit ang buong puso mo.</div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">Click to see why I love you</div>
+                <div class="flip-card-back">Sa bawat dreams ko na want ko i reach, ikaw ang unang-unang naniniwala na kaya ko.</div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">Click to see why I love you</div>
+                <div class="flip-card-back">Yung pasensya mo sa akin tuwing masungit o pagod ako, doon ko nakikita kung gaano kalalim ang pagmamahal mo.</div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">Click to see why I love you</div>
+                <div class="flip-card-back">Kahit anong bigat ng pinagdadaanan ko, isang ngiti mo lang, gumaan na agad ang pakiramdam ko, ayiee eme HUAHAHA loveyou.</div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">Click to see why I love you</div>
+                <div class="flip-card-back">Hindi mo sinusubukang baguhin if sino ba tologo aku?!?!?, kundi tinatanggap mo pati ang mga redflags ko.</div>
+            </div>
+        </div>
+        <div class="flip-card" onclick="flipCard(this)">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">Click to see why I love you</div>
+                <div class="flip-card-back">100000000000000+ reasons then secret na kasi hahaba coding ku HUAHAHA laro eh.</div>
+            </div>
+        </div>
+    </div>
+    <!-- Cake Image -->
+    <div class="cake-container">
+        <img src="https://images.unsplash.com/photo-1609188941330-59d1a4a6f7e3?ixlib=rb-4.0.4&auto=format&fit=crop&w=800&q=80" alt="Birthday Cake" class="cake-image" />
+    </div>
+    <!-- Next button -->
+    <button class="next-btn" style="margin-top: 30px;" onclick="showFinal()">And my love for you continues...</button>
+</div>
+
+<!-- Final Heartfelt Message -->
+<div class="screen" id="finalScreen" style="display: none; flex-direction: column; align-items: center; justify-content: center; padding: 40px; text-align: center; background: linear-gradient(135deg, var(--bg-dark), #172554); height: 100vh;">
+    <h1 style="font-family: 'Dancing Script', cursive; font-size: 3.5rem; color: #facc15; margin-bottom: 20px;">Forever & Always</h1>
+    <p style="max-width: 700px; font-size: 1.2rem; line-height: 1.8; color: #f8fafc;">
+        My love, thank you for being the greatest blessing in my life. Every moment with you is a treasure, and I look forward to building a future filled with love, laughter, and endless adventures. No matter where life takes us, my heart is forever yours. Happy birthday again, my everything. I love you more than words can express.
+    </p>
+    <button class="next-btn" style="margin-top: 30px;" onclick="closeFinal()">Close</button>
+</div>
+
+<script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    let scaleFactor = 1;
+    let interactionCount = 0;
+
+    function growYes() {
+        scaleFactor *= 3;
+        yesBtn.style.transform = `scale(${scaleFactor})`;
+        interactionCount++;
+        if (scaleFactor > 25) {
+            goToScreen(2);
+        }
+    }
+
+    yesBtn.addEventListener('click', () => {
+        goToScreen(2);
+    });
+
+    noBtn.addEventListener('click', () => {
+        growYes();
+        const x = Math.random() * 100 - 50;
+        const y = Math.random() * 100 - 50;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    noBtn.addEventListener('mouseover', () => {
+        if (interactionCount > 0) {
+            growYes();
+        }
+    });
+
+    function goToScreen(screenNum) {
+        document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
+        document.getElementById(`screen${screenNum}`).style.display = 'flex';
+    }
+
+    let isEnvelopeOpen = false;
+    function handleEnvelope() {
+        const envelope = document.getElementById('envelope');
+        const actionBtn = document.getElementById('envActionBtn');
+
+        if (!isEnvelopeOpen) {
+            envelope.classList.add('open');
+            actionBtn.innerText = 'Push Letter';
+            isEnvelopeOpen = true;
+        } else {
+            envelope.classList.remove('open');
+            envelope.classList.add('fly-away');
+            actionBtn.style.display = 'none';
+
+            setTimeout(() => {
+                goToScreen(4);
+            }, 1500);
+        }
+    }
+
+    function createSparkles() {
+        const box = document.getElementById('sparklesBox');
+        for(let i=0; i<40; i++) {
+            let sparkle = document.createElement('div');
+            sparkle.style.position = 'absolute';
+            sparkle.style.width = Math.random() * 4 + 'px';
+            sparkle.style.height = sparkle.style.width;
+            sparkle.style.background = 'rgba(147, 197, 253, ' + Math.random() + ')';
+            sparkle.style.top = Math.random() * 100 + 'vh';
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.borderRadius = '50%';
+            box.appendChild(sparkle);
+        }
+    }
+    createSparkles();
+
+    function restart() {
+        scaleFactor = 1;
+        interactionCount = 0;
+        yesBtn.style.transform = `scale(1)`;
+        noBtn.style.transform = `translate(0, 0)`;
+        const envelope = document.getElementById('envelope');
+        envelope.classList.remove('fly-away', 'open');
+        const actionBtn = document.getElementById('envActionBtn');
+        actionBtn.style.display = 'inline-block';
+        actionBtn.innerText = 'Open Letter';
+        isEnvelopeOpen = false;
+        goToScreen(1);
+    }
+
+    function flipCard(card) {
+        card.querySelector('.flip-card-inner').classList.toggle('flipped');
+    }
+
+    // Show final message screen
+    function showFinal() {
+        document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
+        document.getElementById('finalScreen').style.display = 'flex';
+    }
+
+    function closeFinal() {
+        location.reload(); // Or redirect elsewhere
+    }
+</script>
+</body>
+</html>
